@@ -7,8 +7,152 @@
     <link rel="stylesheet" href="Styles/style.css">
     <title>LinguaTune: изучение английского через песни</title>
 </head>
+<style>
+    /* Дополнительные стили для Marquiz */
+
+    /* Стили для контейнера Marquiz */
+    .marquiz__container {
+        border-radius: 20px !important;
+        overflow: hidden !important;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2) !important;
+        margin: 30px auto !important;
+        max-width: 900px !important;
+        border: 3px solid rgba(255, 255, 255, 0.3) !important;
+        transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+        background: white !important;
+    }
+
+    .marquiz__container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3) !important;
+        border-color: rgba(52, 152, 219, 0.5) !important;
+    }
+
+    /* Стили для инлайн кнопки Marquiz */
+    [data-marquiz-id] {
+        display: flex;
+        justify-content: center;
+        margin: 40px auto !important;
+        transform: scale(1.1);
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 10;
+    }
+
+    [data-marquiz-id]:hover {
+        transform: scale(1.15);
+        filter: brightness(1.1);
+    }
+
+    /* Кастомные стили для кнопки Marquiz */
+    .marquiz-button {
+        background: linear-gradient(135deg, #3498db, #2980b9) !important;
+        border-radius: 50px !important;
+        padding: 15px 40px !important;
+        font-size: 1.2rem !important;
+        font-weight: 600 !important;
+        box-shadow: 0 10px 25px rgba(52, 152, 219, 0.4) !important;
+        border: 2px solid rgba(255, 255, 255, 0.3) !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1px !important;
+    }
+
+    .marquiz-button:hover {
+        background: linear-gradient(135deg, #2980b9, #3498db) !important;
+        box-shadow: 0 15px 35px rgba(52, 152, 219, 0.6) !important;
+    }
+
+    /* Стили для модального окна Marquiz */
+    .marquiz__modal {
+        border-radius: 25px !important;
+        overflow: hidden !important;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    .marquiz__modal .marquiz__header {
+        background: linear-gradient(135deg, #3498db, #2980b9) !important;
+        padding: 25px !important;
+    }
+
+    .marquiz__modal .marquiz__title {
+        font-size: 1.8rem !important;
+        font-weight: 700 !important;
+        color: white !important;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    /* Добавляем декоративный элемент для Marquiz */
+    .marquiz-wrapper {
+        position: relative;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .marquiz-wrapper::before {
+        position: absolute;
+        top: -20px;
+        left: 0;
+        font-size: 3rem;
+        opacity: 0.2;
+        transform: rotate(-15deg);
+        pointer-events: none;
+    }
+
+    .marquiz-wrapper::after {
+        position: absolute;
+        bottom: -20px;
+        right: 0;
+        font-size: 3rem;
+        opacity: 0.2;
+        transform: rotate(15deg);
+        pointer-events: none;
+    }
+
+    /* Анимация для кнопки */
+    @keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7);
+        }
+
+        70% {
+            box-shadow: 0 0 0 15px rgba(52, 152, 219, 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(52, 152, 219, 0);
+        }
+    }
+
+    [data-marquiz-id] {
+        animation: pulse 2s infinite;
+    }
+
+    /* Адаптация для мобильных */
+    @media (max-width: 768px) {
+        .marquiz__container {
+            margin: 20px 15px !important;
+            border-radius: 15px !important;
+        }
+
+        [data-marquiz-id] {
+            transform: scale(1);
+            margin: 30px 15px !important;
+        }
+
+        [data-marquiz-id]:hover {
+            transform: scale(1.05);
+        }
+
+        .marquiz-button {
+            padding: 12px 30px !important;
+            font-size: 1rem !important;
+        }
+    }
+</style>
 
 <body>
+
     <header>
         <div class="container header-content">
             <div class="logo">
@@ -20,14 +164,45 @@
             </div>
         </div>
     </header>
-    <div class="hero-block">
-        <h1>LinguaTune: изучение английского через песни</h1>
-        <p>LinguaTune — это сайт для изучения английского языка через популярные песни. Здесь вы найдёте песни разных
-            уровней сложности и сможете практиковать английский в увлекательной форме.</p>
-        <a href="catalog.html">  
-        <button class="cta-button" src="catalog.html">
-            Начать изучение</button>
-            </a>  
+        <!-- Marquiz script start -->
+    <script>
+    (function(w, d, s, o){
+      var j = d.createElement(s); j.async = true; j.src = '//script.marquiz.ru/v2.js';j.onload = function() {
+        if (document.readyState !== 'loading') Marquiz.init(o);
+        else document.addEventListener("DOMContentLoaded", function() {
+          Marquiz.init(o);
+        });
+      };
+      d.head.insertBefore(j, d.head.firstElementChild);
+    })(window, document, 'script', {
+        host: '//quiz.marquiz.ru',
+        region: 'ru',
+        id: '69b4679a5461660019f8a6d9',
+        autoOpen: false,
+        autoOpenFreq: 'once',
+        openOnExit: false,
+        disableOnMobile: false
+      }
+    );
+    </script>
+    <!-- Marquiz script end -->
+
+    <!-- Marquiz wrapper with decorative elements -->
+    <div class="marquiz-wrapper">
+        <div data-marquiz-id="69b4679a5461660019f8a6d9"></div>
+        <script>(function(t, p) {window.Marquiz ? Marquiz.add([t, p]) : document.addEventListener('marquizLoaded', function() {Marquiz.add([t, p])})})('Inline', {
+            id: '69b4679a5461660019f8a6d9', 
+            buttonText: '🎵 Пройти тест и начать обучение 🎵', 
+            bgColor: '#3498db', 
+            textColor: '#ffffff', 
+            rounded: true, 
+            shadow: 'rgba(52, 152, 219, 0.5)', 
+            blicked: true, 
+            fixed: false, 
+            buttonOnMobile: true, 
+            disableOnMobile: false, 
+            fullWidth: false
+        })</script>
     </div>
     <section id="about" class="about-section">
         <div class="about-content">
